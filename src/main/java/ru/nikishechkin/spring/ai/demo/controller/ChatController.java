@@ -40,4 +40,10 @@ public class ChatController {
         chatService.deleteChat(chatId);
         return "chat";
     }
+
+    @PostMapping("/chat/{chatId}/entry")
+    public String talkToModel(@PathVariable Long chatId, @RequestParam String prompt) {
+        chatService.proceedInteraction(chatId, prompt);
+        return "redirect:/chat/" + chatId;
+    }
 }

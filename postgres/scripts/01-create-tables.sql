@@ -31,7 +31,6 @@ ALTER TABLE public.chat_entry
 
 CREATE TABLE public.chat_history
 (
-
     chat_id    BIGINT NOT NULL
         REFERENCES public.chat (id),
 
@@ -39,7 +38,6 @@ CREATE TABLE public.chat_history
         REFERENCES public.chat_entry (id),
 
     PRIMARY KEY (chat_id, history_id)
-
 );
 
 ALTER TABLE public.chat_history
